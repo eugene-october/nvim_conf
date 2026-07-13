@@ -3,6 +3,7 @@ return {
 	opts = {},
 	config = function()
 		require("roslyn").setup()
+		vim.lsp.enable("roslyn")
 		vim.lsp.config("roslyn", {
 			settings = {
 				["csharp|background_analysis"] = {

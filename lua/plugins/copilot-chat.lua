@@ -21,6 +21,7 @@ return {
 		{ "<leader>aT", "<cmd>CopilotChatTests<CR>", mode = "x", desc = "CopilotChat: Generate tests" },
 	},
 	opts = {
+		model = "gpt-5.6-sol",
 		temperature = 0.1,
 		sticky = { "@copilot" },
 		trusted_tools = { "file", "glob", "grep" },

@@ -15,6 +15,7 @@ return {
 	opts = {
 		formatters_by_ft = {
 			lua = { "stylua" },
+			python = { "black" },
 			cs = function(bufnr)
 				local csharpier_config_files = {
 					".csharpierrc",

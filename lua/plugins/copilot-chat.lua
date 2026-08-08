@@ -22,6 +22,8 @@ return {
 	},
 	opts = {
 		temperature = 0.1,
+		sticky = { "@copilot" },
+		trusted_tools = { "file", "glob", "grep" },
 		window = {
 			layout = "vertical",
 			width = 0.5,

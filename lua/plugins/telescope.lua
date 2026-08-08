@@ -1,14 +1,22 @@
 return {
 	"nvim-telescope/telescope.nvim",
-	dependencies = { "nvim-lua/plenary.nvim" },
+	dependencies = {
+		"nvim-lua/plenary.nvim",
+		"nvim-telescope/telescope-ui-select.nvim",
+	},
 	config = function()
 		local builtin = require("telescope.builtin")
 		local actions = require("telescope.actions")
-		require("telescope").setup({
+		local telescope = require("telescope")
+		telescope.setup({
 			defaults = {
 				file_ignore_patterns = { "%.git/", "obj/", "bin/" },
-			}
+			},
+			extensions = {
+				["ui-select"] = require("telescope.themes").get_dropdown(),
+			},
 		})
+		telescope.load_extension("ui-select")
 		vim.keymap.set("n", "<leader>p", builtin.find_files, { desc = "Find files" })
 		vim.keymap.set("n", "<D-p>", builtin.find_files, { desc = "Find files" })
 		vim.keymap.set("n", "<C-p>", function()

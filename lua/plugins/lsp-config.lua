@@ -58,6 +58,15 @@ return {
 
         vim.lsp.enable("pyright")
 
+        -- TODO: switch to `tsgo` (microsoft/TypeScript-go, native Go port of TypeScript 7)
+        -- once its LSP is marked "done" upstream (currently "in progress" / nearly complete).
+        -- nvim-lspconfig already ships `lsp/tsgo.lua`; install via `@typescript/native-preview` or
+        -- local `node_modules/.bin/tsgo`. Replace the two lines below with:
+        --   vim.lsp.config("tsgo", {})
+        --   vim.lsp.enable("tsgo")
+        vim.lsp.config("ts_ls", {})
+        vim.lsp.enable("ts_ls")
+
 		vim.keymap.set("n", "<leader>.", vim.diagnostic.open_float, { desc = "Show diagnostic error messages" })
 		vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, { desc = "Go to previous diagnostic" })
 		vim.keymap.set("n", "]d", vim.diagnostic.goto_next, { desc = "Go to next diagnostic" })

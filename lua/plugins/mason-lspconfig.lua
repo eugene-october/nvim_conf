@@ -9,6 +9,7 @@ return {
 			ensure_installed = {
 				"lua_ls",
 				"pyright",
+				"ts_ls",
 			},
 			automatic_installation = {
 				exclude = { "csharp_ls" },

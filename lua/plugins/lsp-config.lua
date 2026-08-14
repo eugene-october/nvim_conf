@@ -18,7 +18,10 @@ end
 
 return {
 	"neovim/nvim-lspconfig",
+	dependencies = { "hrsh7th/cmp-nvim-lsp" },
 	config = function()
+		local capabilities = require("cmp_nvim_lsp").default_capabilities()
+
 		vim.diagnostic.config({
 			virtual_text = true,
 			signs = true,
@@ -28,6 +31,7 @@ return {
 		})
 
         vim.lsp.config("lua_ls", {
+            capabilities = capabilities,
             settings = {
                 Lua = {
                     diagnostics = {
@@ -45,6 +49,7 @@ return {
         })
 
         vim.lsp.config("pyright", {
+            capabilities = capabilities,
             settings = {
                 python = {
                     analysis = {
@@ -64,7 +69,9 @@ return {
         -- local `node_modules/.bin/tsgo`. Replace the two lines below with:
         --   vim.lsp.config("tsgo", {})
         --   vim.lsp.enable("tsgo")
-        vim.lsp.config("ts_ls", {})
+        vim.lsp.config("ts_ls", {
+            capabilities = capabilities,
+        })
         vim.lsp.enable("ts_ls")
 
 		vim.keymap.set("n", "<leader>.", vim.diagnostic.open_float, { desc = "Show diagnostic error messages" })

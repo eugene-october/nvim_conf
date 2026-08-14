@@ -11,10 +11,6 @@ return {
 		local cmp = require("cmp")
 		local ls = require("luasnip")
 
-		local cmp_nvim_lsp = require("cmp_nvim_lsp")
-		cmp_nvim_lsp.setup()
-		cmp_nvim_lsp._on_insert_enter()
-
 		cmp.setup({
 			snippet = {
 				expand = function(args)

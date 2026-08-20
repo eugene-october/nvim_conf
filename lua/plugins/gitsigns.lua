@@ -18,17 +18,17 @@ return {
 					vim.keymap.set(mode, l, r, opts)
 				end
 
-				map("n", "]c", function()
+				map("n", "<leader>hn", function()
 					if vim.wo.diff then
-						vim.cmd.normal({ "]c", bang = true })
+						vim.cmd.normal({ "<leader>hn", bang = true })
 					else
 						gitsigns.nav_hunk("next")
 					end
 				end, { desc = "Next hunk" })
 
-				map("n", "[c", function()
+				map("n", "<leader>hN", function()
 					if vim.wo.diff then
-						vim.cmd.normal({ "[c", bang = true })
+						vim.cmd.normal({ "<leader>hN", bang = true })
 					else
 						gitsigns.nav_hunk("prev")
 					end

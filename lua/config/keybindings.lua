@@ -17,6 +17,9 @@ keymap.set("n", "<leader><leader>", ":", { desc = "Command mode" })
 keymap.set("v", "<", "<gv", { desc = "Indent left" })
 keymap.set("v", ">", ">gv", { desc = "Indent right" })
 
+keymap.set("n", "<leader>cc", "gcc", { desc = "Toggle comment", remap = true })
+keymap.set("x", "<leader>cc", "gc", { desc = "Toggle comment", remap = true })
+
 keymap.set("n", "<leader>w", ":w<CR>", { desc = "Save file" })
 keymap.set("n", "<leader>q", ":q<CR>", { desc = "Quit" })
 keymap.set("n", "<leader>x", ":x<CR>", { desc = "Save and quit" })

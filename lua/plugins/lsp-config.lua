@@ -16,6 +16,23 @@ local function setup_lsp_keymaps(bufnr)
 	vim.keymap.set("n", "<leader>co", vim.lsp.buf.outgoing_calls, vim.tbl_extend("force", opts, { desc = "Outgoing calls" }))
 end
 
+local function project_python(root_dir)
+	if not root_dir then
+		return nil
+	end
+
+	local candidates = {
+		root_dir .. "/.venv/bin/python",
+		root_dir .. "/.venv/Scripts/python.exe",
+	}
+
+	for _, python in ipairs(candidates) do
+		if vim.fn.executable(python) == 1 then
+			return python
+		end
+	end
+end
+
 return {
 	"neovim/nvim-lspconfig",
 	dependencies = { "hrsh7th/cmp-nvim-lsp" },
@@ -50,6 +67,17 @@ return {
 
         vim.lsp.config("pyright", {
             capabilities = capabilities,
+            on_init = function(client)
+                local python = project_python(client.root_dir)
+                if python then
+                    client.settings = vim.tbl_deep_extend("force", client.settings or {}, {
+                        python = {
+                            pythonPath = python,
+                        },
+                    })
+                    client:notify("workspace/didChangeConfiguration", { settings = nil })
+                end
+            end,
             settings = {
                 python = {
                     analysis = {

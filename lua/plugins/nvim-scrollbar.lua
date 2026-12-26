@@ -1,11 +1,9 @@
 return {
 	"petertriho/nvim-scrollbar",
-	config = function()
-		require("scrollbar").setup({
-			handlers = {
-				gitsigns = true,
-			},
-		})
-		require("scrollbar.handlers.gitsigns").setup()
-	end,
+	branch = "refactor/v2",
+	opts = {
+		providers = {
+			gitsigns = true,
+		},
+	},
 }
